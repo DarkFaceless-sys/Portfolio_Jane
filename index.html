@@ -13,11 +13,11 @@
     <link rel="icon" href="smj.svg?v=brown" type="image/svg+xml">
     <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles/portfolio.css?v=smj">
+    <link rel="stylesheet" href="styles/portfolio.css?v=portraits">
     <script src="scripts/soundtrack.js" defer></script>
         <script src="scripts/gsap.min.js" defer></script>
     <script src="scripts/ScrollTrigger.min.js" defer></script>
-    <script src="scripts/portfolio.js" defer></script>
+    <script src="scripts/portfolio.js?v=portraits" defer></script>
 </head>
 <body id="top">
     <a href="#main" class="skip-link">Skip to content</a>
@@ -26,7 +26,6 @@
                 <div class="frame header-inner">
             <a href="./" class="brand" aria-label="Jane Erolon home">
                 <img class="brand-mark" src="smj.svg?v=brown" width="48" height="48" alt="">
-                <span>Jane Erolon</span>
             </a>
             <nav class="site-nav" aria-label="Main navigation">
                 <a href="./#results">Results</a>
@@ -61,12 +60,19 @@
             </div>
             <figure class="hero-portrait">
                 <div class="hero-image">
-                    <picture>
-                        <source media="(max-width: 700px) and (max-resolution: 1.5dppx)" srcset="media/jane-hero-mobile.webp">
-                        <img src="media/jane-hero.webp" width="1086" height="1232" alt="Jane Erolon seated in a red chair" fetchpriority="high">
-                    </picture>
+                    <div class="hero-photos">
+                        <picture class="hero-seated">
+                            <source media="(max-width: 700px) and (max-resolution: 1.5dppx)" srcset="media/jane-hero-walnut-mobile.webp">
+                            <img src="media/jane-hero-walnut.webp" width="1086" height="1232" alt="Jane Erolon" fetchpriority="high">
+                        </picture>
+                        <img class="hero-standing" src="media/jane-hero-standing.webp" alt="" decoding="async" fetchpriority="low">
+                    </div>
                 </div>
-                <figcaption><strong>Social Media Manager</strong><span>Web Designer · Digital Marketing Support</span></figcaption>
+                <figcaption>
+                    <strong>Social Media Manager</strong>
+                    <span>Web Designer · Digital Marketing Support</span>
+                    <button class="portrait-switch" type="button" data-portrait-switch aria-pressed="false" hidden>Standing portrait</button>
+                </figcaption>
             </figure>
         </div>
     </section>

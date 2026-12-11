@@ -1,3 +1,19 @@
+const portraitSwitch = document.querySelector('[data-portrait-switch]');
+const heroPortrait = portraitSwitch.closest('.hero-portrait');
+const standingPortrait = heroPortrait.querySelector('.hero-standing');
+
+standingPortrait.decode().then(() => {
+    heroPortrait.dataset.portraitReady = '';
+    portraitSwitch.hidden = false;
+}).catch(() => {});
+
+portraitSwitch.addEventListener('click', () => {
+    const showStanding = heroPortrait.dataset.portrait !== 'standing';
+    if (showStanding) heroPortrait.dataset.portrait = 'standing';
+    else delete heroPortrait.dataset.portrait;
+    portraitSwitch.setAttribute('aria-pressed', String(showStanding));
+});
+
 const clientStrip = document.querySelector('[data-client-strip]');
 const clientPause = clientStrip.querySelector('[data-client-pause]');
 
@@ -98,7 +114,7 @@ if (window.gsap && window.ScrollTrigger) {
             .fromTo('.hero-lettering span', { clipPath: 'inset(40% 0 0)', opacity: .52 }, {
                 clipPath: 'inset(0% 0 0)', opacity: 1, duration: .82,
             }, 0)
-            .fromTo('.hero-image picture', { y: 54, opacity: .72 }, { y: 0, opacity: 1, duration: .9 }, .12)
+            .fromTo('.hero-photos', { y: 54, opacity: .72 }, { y: 0, opacity: 1, duration: .9 }, .12)
             .fromTo('.hero-content', { y: 21, opacity: .7 }, { y: 0, opacity: 1, duration: .68 }, .26)
             .fromTo('.hero-portrait figcaption', { y: 13, opacity: .55 }, { y: 0, opacity: 1, duration: .6 }, .35);
 
@@ -160,36 +176,5 @@ if (window.gsap && window.ScrollTrigger) {
         });
 
         return () => cleanup.forEach((reset) => reset());
-    });
-
-    motion.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', () => {
-        const portrait = document.querySelector('.hero-portrait');
-        gsap.set(['.hero-lettering', '.hero-image'], { force3D: false });
-        const moveName = gsap.quickTo('.hero-lettering', 'x', { duration: .58, ease: 'power3.out' });
-        const movePortraitX = gsap.quickTo('.hero-image', 'x', { duration: .58, ease: 'power3.out' });
-        const movePortraitY = gsap.quickTo('.hero-image', 'y', { duration: .58, ease: 'power3.out' });
-
-        function followPointer(event) {
-            const bounds = portrait.getBoundingClientRect();
-            const x = (event.clientX - bounds.left) / bounds.width - .5;
-            const y = (event.clientY - bounds.top) / bounds.height - .5;
-            moveName(x * -33);
-            movePortraitX(x * 39);
-            movePortraitY(y * 19);
-        }
-
-        function resetPointer() {
-            moveName(0);
-            movePortraitX(0);
-            movePortraitY(0);
-        }
-
-        portrait.addEventListener('pointermove', followPointer);
-        portrait.addEventListener('pointerleave', resetPointer);
-
-        return () => {
-            portrait.removeEventListener('pointermove', followPointer);
-            portrait.removeEventListener('pointerleave', resetPointer);
-        };
     });
 }

@@ -147,10 +147,13 @@ h1 em, h2 em {
     bottom: -36px;
     left: 0;
     width: min(100%, 44vw, 554px);
-    pointer-events: none;
 }
-.hero-image picture { display: block; }
-.hero-image img { width: 100%; height: auto; transform-origin: 51% 89%; transition: transform .7s var(--ease); }
+.hero-photos { position: relative; }
+.hero-seated { display: block; transition: opacity .4s var(--ease); }
+.hero-seated img { width: 100%; height: auto; }
+.hero-standing { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; opacity: 0; transition: opacity .4s var(--ease); }
+.hero-portrait[data-portrait="standing"] .hero-seated { opacity: 0; }
+.hero-portrait[data-portrait="standing"] .hero-standing { opacity: 1; }
 .hero-portrait figcaption {
     position: absolute;
     z-index: 1;
@@ -165,18 +168,14 @@ h1 em, h2 em {
     color: var(--muted);
     font-size: .8rem;
     line-height: 1.25;
-    transition: background-color .28s, translate .45s var(--ease);
 }
 .hero-portrait figcaption strong { color: var(--ink); font-size: 1rem; font-weight: 620; }
+.portrait-switch { justify-self: start; min-height: 35px; padding: 0; border: 0; background: transparent; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (hover: hover) and (pointer: fine) {
-    .hero-portrait:hover::before { opacity: .9; }
-    .hero-portrait:hover figcaption { background-color: #fff9f1; }
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .hero-portrait:hover img { transform: translateY(-8px) scale(1.045); }
-    .hero-portrait:hover figcaption { translate: 0 -6px; }
+    .hero-portrait:has(.hero-image:hover)::before { opacity: .9; }
+    .hero-portrait[data-portrait-ready] .hero-image:hover .hero-seated { opacity: 0; }
+    .hero-portrait[data-portrait-ready] .hero-image:hover .hero-standing { opacity: 1; }
 }
 
 .client-strip { color: var(--white); background: #34251c; }
