@@ -13,7 +13,7 @@
     <link rel="icon" href="smj.svg?v=brown" type="image/svg+xml">
     <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles/portfolio.css?v=results">
+    <link rel="stylesheet" href="styles/portfolio.css?v=studio-profile">
     <script src="scripts/soundtrack.js" defer></script>
         <script src="scripts/gsap.min.js" defer></script>
     <script src="scripts/ScrollTrigger.min.js" defer></script>
@@ -365,13 +365,13 @@
     <section class="frame section about" id="about" aria-labelledby="about-title">
         <figure class="about-portrait" data-about-gallery>
             <div class="about-photo-stage" id="about-photos">
-                <img data-about-photo src="media/jane-standing.webp" width="800" height="1200" alt="Full-length portrait of Jane in a white blazer and black trousers" loading="lazy" decoding="async">
+                <img data-about-photo src="media/jane-hero-standing.webp" width="778" height="890" alt="Studio portrait of Jane in a white blazer and black trousers" loading="lazy" decoding="async">
                 <img data-about-photo src="media/jane-closeup.webp" width="750" height="1000" alt="Close-up portrait of Jane in glasses and a white blazer" loading="lazy" decoding="async">
             </div>
             <div class="about-photo-controls" role="group" aria-label="Choose a portrait" hidden>
                 <button type="button" data-about-choice aria-controls="about-photos" aria-pressed="true">
-                    <img src="media/jane-standing.webp" width="42" height="48" alt="" loading="lazy">
-                    <span>Full portrait</span>
+                    <img src="media/jane-hero-standing.webp" width="42" height="48" alt="" loading="lazy">
+                    <span>Studio portrait</span>
                 </button>
                 <button type="button" data-about-choice aria-controls="about-photos" aria-pressed="false">
                     <img src="media/jane-closeup.webp" width="42" height="48" alt="" loading="lazy">
@@ -381,9 +381,14 @@
         </figure>
         <div class="about-copy">
             <h2 id="about-title">Meet <em>Jane.</em></h2>
-            <p class="about-lead">I’ve spent six years helping businesses find their visual identity and bring it to life online.</p>
-            <p>I’m a social media manager, web designer, and digital marketing support partner. I’ve worked with clients in the U.S. and internationally across real estate, mortgage, coaching, retail, food, solar, and service-based businesses.</p>
-            <details class="about-details">
+            <p class="about-lead">For six years, I’ve helped small businesses turn their ideas into a brand people can recognize online.</p>
+            <p>I’m a social media manager, web designer, and digital marketing support partner. I help with everything from planning content and refreshing a visual identity to building the website that brings it together.</p>
+            <p>I’ve worked with clients in the U.S. and internationally across real estate, mortgage, coaching, retail, food, solar, and service-based businesses.</p>
+            <a class="text-link about-services-link" href="#services">Explore my services <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+</a>
+            <details class="about-details" name="about-profile" open>
                 <summary><span>My background</span><span class="details-icon" aria-hidden="true"></span></summary>
                 <ul class="timeline">
                                             <li><span>2024–present</span><strong>Real estate virtual assistant </strong></li>
@@ -392,7 +397,7 @@
                                             <li><span>2016–2017</span><strong>Bookkeeping &amp; accounting clerk </strong></li>
                                     </ul>
             </details>
-            <details class="about-details">
+            <details class="about-details" name="about-profile">
                 <summary><span>Tools I use</span><span class="details-icon" aria-hidden="true"></span></summary>
                 <ul class="tool-list">
                                             <li>Meta Business Suite</li>
@@ -424,7 +429,7 @@
                                             <li>Google Workspace</li>
                                     </ul>
             </details>
-            <details class="about-details">
+            <details class="about-details" name="about-profile">
                 <summary><span>Clients I’ve worked with</span><span class="details-icon" aria-hidden="true"></span></summary>
                 <ul class="tool-list">
                                             <li>Legion of Abundance System</li>
