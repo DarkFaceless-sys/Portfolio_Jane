@@ -186,7 +186,6 @@ h1 em, h2 em {
 .client-track ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
 .client-track ul[aria-hidden] { display: none; }
 .client-inner li { white-space: nowrap; font-weight: 480; letter-spacing: -.022em; font-size: clamp(.98rem, 1.67vw, 1.45rem); }
-.client-inner li span { font-weight: 360; }
 .client-pause { display: none; place-items: center; width: 44px; height: 44px; padding: 0; color: #e4d2bd; border: 1px solid #79614f; border-radius: 50%; background: transparent; }
 .client-pause:hover { color: var(--white); background: #422e20; }
 .client-pause svg { width: 17px; height: 17px; }
@@ -206,7 +205,7 @@ h1 em, h2 em {
         container-type: inline-size;
         mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
     }
-    .client-strip[data-ready] .client-track { display: flex; width: max-content; animation: slide-clients 25s linear infinite paused; }
+    .client-strip[data-ready] .client-track { display: flex; width: max-content; animation: slide-clients 54s linear infinite paused; }
     .client-strip[data-ready] .client-track ul { display: flex; flex: none; flex-wrap: nowrap; min-width: 100cqw; gap: var(--client-gap); padding-inline: 12px calc(var(--client-gap) - 12px); }
     .client-strip[data-visible]:not([data-paused]) .client-track { animation-play-state: running; }
 }
@@ -267,16 +266,23 @@ details[open] > summary .details-icon::after { transform: rotate(0deg); }
 
 .about { display: grid; grid-template-columns: 1fr .95fr; gap: clamp(44px, 10vw, 150px); align-items: center; }
 .about-portrait {
-    display: grid;
-    grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(8px, 1.3vw, 18px);
-    padding: clamp(10px, 1.55vw, 22px);
-    background: var(--sand);
+    width: 100%;
+    max-width: 470px;
+    padding: clamp(9px, 1.25vw, 17px);
+    background: var(--white);
     border: 1px solid var(--line);
+    box-shadow: 0 12px 27px #291d1712;
 }
-.about-portrait img { display: block; width: 100%; height: auto; }
-.about-portrait .about-inset { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 22%; }
+.about-photo-stage { display: grid; background: #e8e4e3; }
+.about-photo-stage img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; }
+.about-photo-stage img + img { object-fit: cover; object-position: center 25%; }
+.about-portrait[data-ready] .about-photo-stage img { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .28s ease, visibility .28s; }
+.about-portrait[data-ready] .about-photo-stage img[aria-hidden="false"] { opacity: 1; visibility: visible; }
+.about-photo-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.about-photo-controls button { display: flex; align-items: center; gap: 8px; min-height: 53px; padding: 4px; border: 1px solid transparent; background: transparent; color: var(--muted); text-align: left; font-size: .83rem; transition: background-color .2s; }
+.about-photo-controls img { width: 39px; height: 43px; object-fit: cover; object-position: center 22%; }
+.about-photo-controls button:hover { background-color: var(--paper); }
+.about-photo-controls button[aria-pressed="true"] { border-color: var(--line); background-color: var(--sand); color: var(--ink); }
 .about-copy > p { color: var(--muted); max-width: 54ch; margin-top: 16px; }
 .about-copy > .about-lead { color: var(--ink); font-size: clamp(1.3rem, 2vw, 1.64rem); line-height: 1.24; margin-top: 28px; }
 .about-details { border-bottom: 1px solid var(--line); }
@@ -461,7 +467,6 @@ details[open] > summary .details-icon::after { transform: rotate(0deg); }
     .services-inner { gap: 25px; }
     .service-list summary { min-height: 63px; }
     .about { gap: 32px; }
-    .about-portrait { max-width: 470px; }
     .testimonials { gap: 23px; }
     .carousel-controls { margin-top: 16px; }
     .contact-inner { grid-template-columns: 1fr; gap: 0; }

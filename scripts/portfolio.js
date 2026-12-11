@@ -14,6 +14,20 @@ portraitSwitch.addEventListener('click', () => {
     portraitSwitch.setAttribute('aria-pressed', String(showStanding));
 });
 
+const aboutGallery = document.querySelector('[data-about-gallery]');
+const aboutPhotos = [...aboutGallery.querySelectorAll('[data-about-photo]')];
+const aboutChoices = [...aboutGallery.querySelectorAll('[data-about-choice]')];
+
+function showAboutPhoto(selected) {
+    aboutPhotos.forEach((photo, index) => photo.setAttribute('aria-hidden', String(index !== selected)));
+    aboutChoices.forEach((choice, index) => choice.setAttribute('aria-pressed', String(index === selected)));
+}
+
+aboutChoices.forEach((choice, index) => choice.addEventListener('click', () => showAboutPhoto(index)));
+showAboutPhoto(0);
+aboutGallery.dataset.ready = '';
+aboutGallery.querySelector('.about-photo-controls').hidden = false;
+
 const clientStrip = document.querySelector('[data-client-strip]');
 const clientPause = clientStrip.querySelector('[data-client-pause]');
 

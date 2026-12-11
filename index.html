@@ -13,11 +13,11 @@
     <link rel="icon" href="smj.svg?v=brown" type="image/svg+xml">
     <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles/portfolio.css?v=about">
+    <link rel="stylesheet" href="styles/portfolio.css?v=client-gallery">
     <script src="scripts/soundtrack.js" defer></script>
         <script src="scripts/gsap.min.js" defer></script>
     <script src="scripts/ScrollTrigger.min.js" defer></script>
-    <script src="scripts/portfolio.js?v=about" defer></script>
+    <script src="scripts/portfolio.js?v=client-gallery" defer></script>
 </head>
 <body id="top">
     <a href="#main" class="skip-link">Skip to content</a>
@@ -91,17 +91,31 @@
             <div class="client-marquee">
                 <div class="client-track">
                                             <ul >
-                            <li>Kerassi <span>Apparel</span></li>
-                            <li>Dream &amp; Grind</li>
-                            <li>Prosperity <span>Lending</span></li>
-                            <li>B’s Tiny Kitchen</li>
-                        </ul>
+                                                            <li>Legion of Abundance System</li>
+                                                            <li>Kerassi Apparel</li>
+                                                            <li>Julia Esplana</li>
+                                                            <li>Atanaska Donkova-Leah</li>
+                                                            <li>Dream and Grind</li>
+                                                            <li>B’s Tiny Kitchen</li>
+                                                            <li>NVHomeswithTLC</li>
+                                                            <li>Prosperity Lending</li>
+                                                            <li>Las Vegas Properties</li>
+                                                            <li>TLC Solar</li>
+                                                            <li>Credit Repair Solutions</li>
+                                                    </ul>
                                             <ul  aria-hidden="true" >
-                            <li>Kerassi <span>Apparel</span></li>
-                            <li>Dream &amp; Grind</li>
-                            <li>Prosperity <span>Lending</span></li>
-                            <li>B’s Tiny Kitchen</li>
-                        </ul>
+                                                            <li>Legion of Abundance System</li>
+                                                            <li>Kerassi Apparel</li>
+                                                            <li>Julia Esplana</li>
+                                                            <li>Atanaska Donkova-Leah</li>
+                                                            <li>Dream and Grind</li>
+                                                            <li>B’s Tiny Kitchen</li>
+                                                            <li>NVHomeswithTLC</li>
+                                                            <li>Prosperity Lending</li>
+                                                            <li>Las Vegas Properties</li>
+                                                            <li>TLC Solar</li>
+                                                            <li>Credit Repair Solutions</li>
+                                                    </ul>
                                     </div>
             </div>
         </div>
@@ -342,9 +356,21 @@
     </section>
 
     <section class="frame section about" id="about" aria-labelledby="about-title">
-        <figure class="about-portrait">
-            <img src="media/jane-standing.webp" width="800" height="1200" alt="Jane in a white blazer and black trousers" loading="lazy" decoding="async">
-            <img class="about-inset" src="media/jane-closeup.webp" width="750" height="1000" alt="" loading="lazy" decoding="async">
+        <figure class="about-portrait" data-about-gallery>
+            <div class="about-photo-stage" id="about-photos">
+                <img data-about-photo src="media/jane-standing.webp" width="800" height="1200" alt="Full-length portrait of Jane in a white blazer and black trousers" loading="lazy" decoding="async">
+                <img data-about-photo src="media/jane-closeup.webp" width="750" height="1000" alt="Close-up portrait of Jane in glasses and a white blazer" loading="lazy" decoding="async">
+            </div>
+            <div class="about-photo-controls" role="group" aria-label="Choose a portrait" hidden>
+                <button type="button" data-about-choice aria-controls="about-photos" aria-pressed="true">
+                    <img src="media/jane-standing.webp" width="42" height="48" alt="" loading="lazy">
+                    <span>Full portrait</span>
+                </button>
+                <button type="button" data-about-choice aria-controls="about-photos" aria-pressed="false">
+                    <img src="media/jane-closeup.webp" width="42" height="48" alt="" loading="lazy">
+                    <span>Close-up</span>
+                </button>
+            </div>
         </figure>
         <div class="about-copy">
             <h2 id="about-title">Meet <em>Jane.</em></h2>
