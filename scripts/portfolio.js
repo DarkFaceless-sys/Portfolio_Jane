@@ -144,7 +144,6 @@ if (window.gsap && window.ScrollTrigger) {
             const [, prefix, number, places = '', suffix] = final.match(/^([+-]?)(\d+(?:\.(\d+))?)(.*)$/);
             const value = { current: 0 };
             const metric = counter.closest('.metric');
-            const link = counter.closest('a');
             const tween = gsap.fromTo(value, { current: 0 }, {
                 current: Number(number),
                 paused: true,
@@ -155,24 +154,14 @@ if (window.gsap && window.ScrollTrigger) {
                 onComplete: () => { counter.textContent = final; },
             });
 
-            function replay() {
-                tween.restart();
-            }
-
             ScrollTrigger.create({
                 trigger: metric,
                 start: 'top 84%',
                 once: true,
-                onEnter: () => { if (!tween.isActive()) replay(); },
+                onEnter: () => tween.play(),
             });
-            metric.addEventListener('pointerenter', replay);
-            link.addEventListener('focus', replay);
 
-            return () => {
-                metric.removeEventListener('pointerenter', replay);
-                link.removeEventListener('focus', replay);
-                counter.textContent = final;
-            };
+            return () => { counter.textContent = final; };
         });
 
         return () => cleanup.forEach((reset) => reset());

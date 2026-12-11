@@ -266,9 +266,17 @@ details[open] > summary .details-icon::after { transform: rotate(0deg); }
 .service-body p + p { margin-top: 8px; color: #5e4535; }
 
 .about { display: grid; grid-template-columns: 1fr .95fr; gap: clamp(44px, 10vw, 150px); align-items: center; }
-.about-portrait { position: relative; padding: 0 14% 9% 0; }
-.about-portrait > img:first-child { width: 100%; height: clamp(345px, 51vw, 570px); object-fit: cover; object-position: 50% 10%; }
-.about-inset { width: 39%; height: auto; position: absolute; bottom: 0; right: 0; border: 7px solid var(--paper); }
+.about-portrait {
+    display: grid;
+    grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(8px, 1.3vw, 18px);
+    padding: clamp(10px, 1.55vw, 22px);
+    background: var(--sand);
+    border: 1px solid var(--line);
+}
+.about-portrait img { display: block; width: 100%; height: auto; }
+.about-portrait .about-inset { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 22%; }
 .about-copy > p { color: var(--muted); max-width: 54ch; margin-top: 16px; }
 .about-copy > .about-lead { color: var(--ink); font-size: clamp(1.3rem, 2vw, 1.64rem); line-height: 1.24; margin-top: 28px; }
 .about-details { border-bottom: 1px solid var(--line); }
@@ -288,24 +296,16 @@ details[open] > summary .details-icon::after { transform: rotate(0deg); }
 .results .section-heading p { color: #e4d2bd; }
 .metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid #806a56; border-bottom: 1px solid #806a56; }
 .metric {
-    position: relative;
     display: flex;
     flex-direction: column-reverse;
+    justify-content: flex-end;
     gap: 7px;
     padding: 27px 23px 30px;
-    transition: background-color .3s;
 }
-.metric::before { content: ""; position: absolute; inset: -1px 0 auto; height: 2px; background: #edcc9d; transform: scaleX(0); transform-origin: left; transition: transform .38s var(--ease); }
-.metric:is(:hover, :focus-within) { background: #3d2b20; }
-.metric:is(:hover, :focus-within)::before { transform: scaleX(1); }
 .metric + .metric { border-left: 1px solid #806a56; padding-left: clamp(18px, 4vw, 51px); }
 .metric dt { font-size: clamp(1rem, 1.5vw, 1.2rem); color: #eddfce; }
 .metric dd { font-size: clamp(2.25rem, 6vw, 5.25rem); letter-spacing: -.04em; line-height: 1.1; font-weight: 500; font-variant-numeric: tabular-nums; }
-.metric-link { display: inline-block; transition: color .3s; }
-.metric-link::after { content: ""; position: absolute; inset: 0; }
-.metric:is(:hover, :focus-within) .metric-link { color: #edcc9d; }
-.metric-arrow { position: absolute; right: 13px; bottom: 15px; width: 16px; height: 16px; opacity: .7; transition: opacity .24s, translate .3s var(--ease); }
-.metric:is(:hover, :focus-within) .metric-arrow { opacity: 1; translate: 2px -2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .evidence { margin-top: 17px; }
 .evidence summary:hover { color: #edcc9d; }
 .evidence .gallery-grid { margin-top: 20px; }
@@ -462,7 +462,6 @@ details[open] > summary .details-icon::after { transform: rotate(0deg); }
     .service-list summary { min-height: 63px; }
     .about { gap: 32px; }
     .about-portrait { max-width: 470px; }
-    .about-portrait > img:first-child { height: clamp(310px, 86vw, 470px); }
     .testimonials { gap: 23px; }
     .carousel-controls { margin-top: 16px; }
     .contact-inner { grid-template-columns: 1fr; gap: 0; }
@@ -479,7 +478,6 @@ details[open] > summary .details-icon::after { transform: rotate(0deg); }
     .metrics { grid-template-columns: 1fr; }
     .metric { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 12px; padding: 18px 26px 18px 10px; }
     .metric + .metric { border-left: 0; border-top: 1px solid #806a56; padding-left: 10px; }
-    .metric-arrow { right: 7px; bottom: 12px; }
     .metric dd { min-width: 110px; }
     .gallery-item figcaption { font-size: .84rem; }
     .contact-art { width: 86%; }
@@ -490,5 +488,4 @@ details[open] > summary .details-icon::after { transform: rotate(0deg); }
     .project-card:is(:hover, :focus-visible) .art-piece { transform: rotate(var(--rotation, 0deg)); }
     .circle-button:active { scale: none; }
     .soundtrack-toggle:hover { transform: none; }
-    .metric:is(:hover, :focus-within) .metric-arrow { translate: none; }
 }
