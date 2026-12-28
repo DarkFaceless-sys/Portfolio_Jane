@@ -2,8 +2,8 @@
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
     const key = 'jane-portfolio:motion';
     const button = document.querySelector('[data-motion]');
-    let enabled = false;
-    try { enabled = localStorage.getItem(key) === 'on'; } catch { /* Storage may be disabled. */ }
+    let enabled = true;
+    try { enabled = localStorage.getItem(key) !== 'off'; } catch { /* Storage may be disabled. */ }
 
     const sheet = document.querySelector('link[href*="styles/portfolio.css"]').sheet;
     const rules = [];
@@ -17,7 +17,8 @@
 
     function apply() {
         button.hidden = !preference.matches;
-        button.textContent = enabled ? 'Disable animations' : 'Enable animations';
+        button.textContent = enabled ? 'Animations on' : 'Animations off';
+        button.setAttribute('aria-pressed', String(enabled));
         document.documentElement.toggleAttribute('data-motion-enabled', enabled);
         for (const [media, query] of rules) {
             media.mediaText = enabled
