@@ -568,3 +568,4 @@ body:has(.viewer[open]) { overflow: hidden; }
     .soundtrack-toggle > span:not(.soundtrack-bars) { display: none; }
     .header-cta { padding-inline: 12px; font-size: .94rem; }
 }
+[data-motion] { display: block; width: 100%; padding: 10px; min-height: 44px; background: var(--accent); color: var(--paper); border: 0; font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }

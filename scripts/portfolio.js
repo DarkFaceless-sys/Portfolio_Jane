@@ -1,3 +1,6 @@
+const motionAllowed = () => document.documentElement.hasAttribute('data-motion-enabled')
+    || matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
 const clientStrip = document.querySelector('[data-client-strip]');
 const clientPause = clientStrip.querySelector('[data-client-pause]');
 
@@ -33,8 +36,7 @@ if (testimonials) {
     let touchStart;
 
     const rotate = controls.querySelector('[data-rotate]');
-    const motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)');
-    let paused = !motionAllowed.matches;
+    let paused = !motionAllowed();
     let visible = true;
     let timer;
     let progressAnimation;
@@ -48,7 +50,7 @@ if (testimonials) {
         rotate.setAttribute('aria-label', paused ? 'Play testimonials' : 'Pause testimonials');
         track.setAttribute('aria-live', paused ? 'polite' : 'off');
         if (!paused && visible && !document.hidden && !track.contains(document.activeElement)) {
-            if (motionAllowed.matches) {
+            if (motionAllowed()) {
                 progressAnimation = progress.animate([{scale: '0 1'}, {scale: '1 1'}], interval);
             }
             timer = setTimeout(() => showSlide(current + 1), interval);
@@ -59,8 +61,8 @@ if (testimonials) {
         paused = !paused;
         scheduleSlide();
     });
-    motionAllowed.addEventListener('change', () => {
-        paused = !motionAllowed.matches;
+    window.addEventListener('portfolio-motion', () => {
+        paused = !motionAllowed();
         scheduleSlide();
     });
     document.addEventListener('visibilitychange', scheduleSlide);
@@ -146,9 +148,16 @@ if (testimonials) {
 
 if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-    const motion = gsap.matchMedia();
+    let motion;
+    function updateMotion() {
+        motion?.revert();
+        motion = motionAllowed() ? gsap.context(animatePortfolio) : null;
+        ScrollTrigger.refresh();
+    }
+    window.addEventListener('portfolio-motion', updateMotion);
+    updateMotion();
 
-    motion.add('(prefers-reduced-motion: no-preference)', () => {
+    function animatePortfolio() {
         gsap.timeline({ defaults: { ease: 'expo.out' } })
             .fromTo('.hero-lettering b, .hero-photos', { y: 42, opacity: .45 }, {
                 y: 0, opacity: 1, duration: 1, stagger: (i) => i === 1 ? .09 : 0,
@@ -220,5 +229,5 @@ if (window.gsap && window.ScrollTrigger) {
         });
 
         return () => cleanup.forEach((reset) => reset());
-    });
+    }
 }
