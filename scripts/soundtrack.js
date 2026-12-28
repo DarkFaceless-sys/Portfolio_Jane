@@ -9,9 +9,9 @@ let awaitingGesture = false;
 
 function readSoundtrackPreference() {
     try {
-        return sessionStorage.getItem(soundtrackPreference) !== 'off';
+        return sessionStorage.getItem(soundtrackPreference) === 'on';
     } catch {
-        return true;
+        return false;
     }
 }
 

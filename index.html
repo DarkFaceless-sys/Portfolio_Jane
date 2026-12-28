@@ -13,11 +13,17 @@
     <link rel="icon" href="smj.svg?v=brown" type="image/svg+xml">
     <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles/portfolio.css?v=studio-profile">
-    <script src="scripts/soundtrack.js" defer></script>
+    <link rel="stylesheet" href="styles/portfolio.css?v=studio-8">
+    <script src="scripts/soundtrack.js?v=opt-in" defer></script>
         <script src="scripts/gsap.min.js" defer></script>
     <script src="scripts/ScrollTrigger.min.js" defer></script>
-    <script src="scripts/portfolio.js?v=client-gallery" defer></script>
+    <script src="scripts/portfolio.js?v=studio-8" defer></script>
+    <meta property="og:image" content="media/jane-chair-camel.jpg">
+    <meta property="og:image:alt" content="Jane Erolon seated in a caramel armchair">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Jane Erolon | Social Media Manager &amp; Web Designer">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jane Erolon", "jobTitle": "Social Media Manager and Web Designer", "knowsAbout": ["Social media management", "Brand identity", "Web design", "Video editing"]}</script>
+    <script src="scripts/gallery.js" defer></script>
 </head>
 <body id="top">
     <a href="#main" class="skip-link">Skip to content</a>
@@ -33,7 +39,14 @@
                 <a href="./#services">Services</a>
                 <a href="./#about">About</a>
             </nav>
-            <a class="button button-ink header-cta" href="https://calendly.com/janewawang/30min">Book a call <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button class="soundtrack-toggle" type="button" data-soundtrack aria-label="Background music" aria-controls="portfolio-soundtrack" aria-describedby="soundtrack-state" aria-pressed="false" hidden>
+        <svg class="soundtrack-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 17.5V6l10-2v11.5M9 17.5c0 1.4-1.2 2.5-2.75 2.5S3.5 18.9 3.5 17.5 4.7 15 6.25 15 9 16.1 9 17.5Zm10-2c0 1.4-1.2 2.5-2.75 2.5s-2.75-1.1-2.75-2.5 1.2-2.5 2.75-2.5S19 14.1 19 15.5Z" />
+        </svg>
+        <span>Soundtrack <strong data-soundtrack-state id="soundtrack-state">Off</strong></span>
+        <span class="soundtrack-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+            <a class="button button-ink header-cta" href="https://calendly.com/janewawang/30min">Book a free call <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 18 18 6M7 6h11v11" />
     </svg>
 </a>
@@ -43,18 +56,19 @@
     <main id="main">
             <section class="hero" aria-labelledby="hero-title">
         <div class="frame hero-inner">
-            <div class="hero-lettering" aria-hidden="true"><span>Jane Erolon</span></div>
+            <div class="hero-lettering" aria-hidden="true"><span><b>Jane</b> <b>Erolon</b></span></div>
             <div class="hero-content">
-                <h1 id="hero-title">Make an<br><em>impression.</em></h1>
-                <p class="hero-description"><strong>Hi, I’m Jane.</strong> I help small businesses show up online with thoughtful social media, branding, and websites.</p>
+                <p class="experience">Six years in digital marketing</p>
+                <h1 id="hero-title">Make your brand<br><em>impossible</em><br>to overlook.</h1>
+                <p class="hero-description">I help small businesses reach new customers through social media, branding, and web design.</p>
                 <div class="hero-actions">
-                    <a class="button button-accent" href="#work">Explore my work <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 5v14m-6-6 6 6 6-6" />
-            </svg>
-</a>
-                    <a class="text-link" href="https://calendly.com/janewawang/30min">Book a free call <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <a class="button button-accent" href="https://calendly.com/janewawang/30min">Book a free call <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 18 18 6M7 6h11v11" />
     </svg>
+</a>
+                    <a class="text-link" href="#work">Explore my work <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14m-6-6 6 6 6-6" />
+            </svg>
 </a>
                 </div>
             </div>
@@ -65,13 +79,11 @@
                             <source media="(max-width: 700px) and (max-resolution: 1.5dppx)" srcset="media/jane-hero-walnut-mobile.webp">
                             <img src="media/jane-hero-walnut.webp" width="1086" height="1232" alt="Jane Erolon" fetchpriority="high">
                         </picture>
-                        <img class="hero-standing" src="media/jane-hero-standing.webp" alt="" decoding="async" fetchpriority="low">
                     </div>
                 </div>
                 <figcaption>
                     <strong>Social Media Manager</strong>
                     <span>Web Designer · Digital Marketing Support</span>
-                    <button class="portrait-switch" type="button" data-portrait-switch aria-pressed="false" hidden>Standing portrait</button>
                 </figcaption>
             </figure>
         </div>
@@ -323,7 +335,7 @@
         <div class="frame section services-inner">
             <div class="services-intro">
                 <h2 id="services-title">How I can <em>help.</em></h2>
-                <p>From planning your posts to building your website, I bring the pieces of your online presence together.</p>
+                <p>Choose a service to see what’s included.</p>
                 <a class="text-link" href="#contact">Let’s work together <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 18 18 6M7 6h11v11" />
     </svg>
@@ -363,31 +375,14 @@
     </section>
 
     <section class="frame section about" id="about" aria-labelledby="about-title">
-        <figure class="about-portrait" data-about-gallery>
-            <div class="about-photo-stage" id="about-photos">
-                <img data-about-photo src="media/jane-hero-standing.webp" width="778" height="890" alt="Studio portrait of Jane in a white blazer and black trousers" loading="lazy" decoding="async">
-                <img data-about-photo src="media/jane-closeup.webp" width="750" height="1000" alt="Close-up portrait of Jane in glasses and a white blazer" loading="lazy" decoding="async">
-            </div>
-            <div class="about-photo-controls" role="group" aria-label="Choose a portrait" hidden>
-                <button type="button" data-about-choice aria-controls="about-photos" aria-pressed="true">
-                    <img src="media/jane-hero-standing.webp" width="42" height="48" alt="" loading="lazy">
-                    <span>Studio portrait</span>
-                </button>
-                <button type="button" data-about-choice aria-controls="about-photos" aria-pressed="false">
-                    <img src="media/jane-closeup.webp" width="42" height="48" alt="" loading="lazy">
-                    <span>Close-up</span>
-                </button>
-            </div>
+        <figure class="about-portrait">
+            <img src="media/jane-closeup.webp" width="750" height="1000" alt="Close-up portrait of Jane in glasses and a white blazer" loading="lazy" decoding="async">
         </figure>
         <div class="about-copy">
             <h2 id="about-title">Meet <em>Jane.</em></h2>
-            <p class="about-lead">For six years, I’ve helped small businesses turn their ideas into a brand people can recognize online.</p>
-            <p>I’m a social media manager, web designer, and digital marketing support partner. I help with everything from planning content and refreshing a visual identity to building the website that brings it together.</p>
-            <p>I’ve worked with clients in the U.S. and internationally across real estate, mortgage, coaching, retail, food, solar, and service-based businesses.</p>
-            <a class="text-link about-services-link" href="#services">Explore my services <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14m-6-6 6 6-6 6" />
-            </svg>
-</a>
+            <p class="about-lead">My path to creative work started in bookkeeping, customer support, and sales.</p>
+            <p>Those roles taught me to listen for the questions people ask before they buy. I use those questions to shape what goes on a homepage or into a social post.</p>
+            <p>I’ve worked with real estate agents, mortgage advisors, coaches, and retailers in the U.S. and abroad.</p>
             <details class="about-details" name="about-profile" open>
                 <summary><span>My background</span><span class="details-icon" aria-hidden="true"></span></summary>
                 <ul class="timeline">
@@ -400,9 +395,9 @@
             <details class="about-details" name="about-profile">
                 <summary><span>Tools I use</span><span class="details-icon" aria-hidden="true"></span></summary>
                 <ul class="tool-list">
-                                            <li>Meta Business Suite</li>
-                                            <li>Google Analytics</li>
-                                            <li>Shopify</li>
+                                            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v12H3z M8 21h8 M12 16v5"/></svg>Meta Business Suite</li>
+                                            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20v-5 M12 20V9 M19 20V3"/></svg>Google Analytics</li>
+                                            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3z M8 10V6a4 4 0 0 1 8 0v4"/></svg>Shopify</li>
                                             <li>Wix</li>
                                             <li>GoHighLevel</li>
                                             <li>ClickFunnels</li>
@@ -410,10 +405,10 @@
                                             <li>Thinkific</li>
                                             <li>Alibaba</li>
                                             <li>Pinterest</li>
-                                            <li>Canva</li>
-                                            <li>CapCut</li>
+                                            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16 16 4l4 4L8 20H4z M14 6l4 4"/></svg>Canva</li>
+                                            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h13v14H3z M16 10l5-3v10l-5-3"/></svg>CapCut</li>
                                             <li>Zendesk</li>
-                                            <li>Mailchimp</li>
+                                            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M2 5l10 8L22 5"/></svg>Mailchimp</li>
                                             <li>Flodesk</li>
                                             <li>Buffini &amp; Company</li>
                                             <li>Corefact</li>
@@ -427,22 +422,6 @@
                                             <li>QuickBooks</li>
                                             <li>Bitly</li>
                                             <li>Google Workspace</li>
-                                    </ul>
-            </details>
-            <details class="about-details" name="about-profile">
-                <summary><span>Clients I’ve worked with</span><span class="details-icon" aria-hidden="true"></span></summary>
-                <ul class="tool-list">
-                                            <li>Legion of Abundance System</li>
-                                            <li>Kerassi Apparel</li>
-                                            <li>Julia Esplana</li>
-                                            <li>Atanaska Donkova-Leah</li>
-                                            <li>Dream and Grind</li>
-                                            <li>B’s Tiny Kitchen</li>
-                                            <li>NVHomeswithTLC</li>
-                                            <li>Prosperity Lending</li>
-                                            <li>Las Vegas Properties</li>
-                                            <li>TLC Solar</li>
-                                            <li>Credit Repair Solutions</li>
                                     </ul>
             </details>
         </div>
@@ -460,6 +439,8 @@
                 <path d="M5 12h14m-6-6 6 6-6 6" />
             </svg>
 </button>
+                <button type="button" class="circle-button" data-rotate aria-label="Pause testimonials" aria-controls="testimonial-track">&#10074;&#10074;</button>
+                <span class="slide-progress" aria-hidden="true"></span>
                 <span data-count class="carousel-count"></span>
             </div>
         </div>
@@ -487,28 +468,28 @@
                                     </figure>
                             <figure class="testimonial" data-slide>
                                             <blockquote>“I wanna make sure I send you a gift for being such an awesome person until I come back from my trip”</blockquote>
-                        <figcaption>Client message <a class="text-link" href="media/9-04.webp">View message <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <figcaption><a class="text-link" href="media/9-04.webp">View message <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 18 18 6M7 6h11v11" />
     </svg>
 </a></figcaption>
                                     </figure>
                             <figure class="testimonial" data-slide>
                                             <blockquote>“Thank you for your hard work you still improved it far more than I would have.”</blockquote>
-                        <figcaption>Client message <a class="text-link" href="media/9-05.webp">View message <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <figcaption><a class="text-link" href="media/9-05.webp">View message <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 18 18 6M7 6h11v11" />
     </svg>
 </a></figcaption>
                                     </figure>
                             <figure class="testimonial" data-slide>
                                             <blockquote>“It’s wonderful having an expert going through my stuff.”</blockquote>
-                        <figcaption>Client message <a class="text-link" href="media/9-06.webp">View message <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <figcaption><a class="text-link" href="media/9-06.webp">View message <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 18 18 6M7 6h11v11" />
     </svg>
 </a></figcaption>
                                     </figure>
                             <figure class="testimonial" data-slide>
                                             <blockquote>“It’s great to see it through fresh, professional eyes.”</blockquote>
-                        <figcaption>Client message <a class="text-link" href="media/9-07.webp">View message <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <figcaption><a class="text-link" href="media/9-07.webp">View message <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 18 18 6M7 6h11v11" />
     </svg>
 </a></figcaption>
@@ -525,16 +506,13 @@
 
     <footer class="contact" id="contact">
         <div class="frame contact-inner">
+            <h2>Have a project<br><em>in mind?</em></h2>
             <div class="contact-lead">
-                <h2>Let’s make your<br>brand <em>stand out.</em></h2>
-                <p>Tell me about your business and where you want to take it. I’ll help you find the right place to start.</p>
-                <a class="button button-paper" href="https://calendly.com/janewawang/30min">Book a free discovery call <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <p>Tell me what you’re working on. In a free 30-minute call, we’ll talk through your goals and decide where to start.</p>
+                <a class="button button-paper" href="https://calendly.com/janewawang/30min">Book a free call <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 18 18 6M7 6h11v11" />
     </svg>
 </a>
-            </div>
-            <div class="contact-art" aria-hidden="true">
-                <img src="media/jane-chair.webp" width="800" height="1067" loading="lazy" alt="">
             </div>
         </div>
         <div class="frame footer-bar">
@@ -554,12 +532,6 @@
     </footer>
 
     <audio id="portfolio-soundtrack" src="media/hell-n-back-instrumental.m4a" preload="none" loop></audio>
-    <button class="soundtrack-toggle" type="button" data-soundtrack aria-label="Background music" aria-controls="portfolio-soundtrack" aria-describedby="soundtrack-state" aria-pressed="false" hidden>
-        <svg class="soundtrack-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 17.5V6l10-2v11.5M9 17.5c0 1.4-1.2 2.5-2.75 2.5S3.5 18.9 3.5 17.5 4.7 15 6.25 15 9 16.1 9 17.5Zm10-2c0 1.4-1.2 2.5-2.75 2.5s-2.75-1.1-2.75-2.5 1.2-2.5 2.75-2.5S19 14.1 19 15.5Z" />
-        </svg>
-        <span>Soundtrack <strong data-soundtrack-state id="soundtrack-state">Off</strong></span>
-        <span class="soundtrack-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-    </button>
+    
 </body>
 </html>

@@ -13,9 +13,14 @@
     <link rel="icon" href="../../smj.svg?v=brown" type="image/svg+xml">
     <link rel="preload" href="../../fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../styles/portfolio.css?v=studio-profile">
-    <script src="../../scripts/soundtrack.js" defer></script>
-    </head>
+    <link rel="stylesheet" href="../../styles/portfolio.css?v=studio-8">
+    <script src="../../scripts/soundtrack.js?v=opt-in" defer></script>
+        <meta property="og:image" content="../../media/jane-chair-camel.jpg">
+    <meta property="og:image:alt" content="Jane Erolon seated in a caramel armchair">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Brand identity &amp; refresh | Jane Erolon">
+    <script src="../../scripts/gallery.js" defer></script>
+</head>
 <body id="top">
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
@@ -29,7 +34,14 @@
                 <a href="../../#services">Services</a>
                 <a href="../../#about">About</a>
             </nav>
-            <a class="button button-ink header-cta" href="https://calendly.com/janewawang/30min">Book a call <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button class="soundtrack-toggle" type="button" data-soundtrack aria-label="Background music" aria-controls="portfolio-soundtrack" aria-describedby="soundtrack-state" aria-pressed="false" hidden>
+        <svg class="soundtrack-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 17.5V6l10-2v11.5M9 17.5c0 1.4-1.2 2.5-2.75 2.5S3.5 18.9 3.5 17.5 4.7 15 6.25 15 9 16.1 9 17.5Zm10-2c0 1.4-1.2 2.5-2.75 2.5s-2.75-1.1-2.75-2.5 1.2-2.5 2.75-2.5S19 14.1 19 15.5Z" />
+        </svg>
+        <span>Soundtrack <strong data-soundtrack-state id="soundtrack-state">Off</strong></span>
+        <span class="soundtrack-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+            <a class="button button-ink header-cta" href="https://calendly.com/janewawang/30min">Book a free call <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 18 18 6M7 6h11v11" />
     </svg>
 </a>
@@ -44,10 +56,13 @@
             </svg>
  All work</a>
             <h1>Brand identity &amp; refresh</h1>
-            <p>I’ve worked with clients in the U.S., Europe, and locally to create thoughtful, approachable visual identities. I’ve also helped established brands update their look to reflect a new direction.</p>
             <span>Content design · Brand direction</span>
         </header>
-                    <section class="project-gallery">
+        <section class="case-study"><h2>A clearer path for Las Vegas homebuyers</h2><dl><div><dt>The challenge</dt><dd>A real estate profile mixed family photos, food and travel with property listings. Visitors had to dig for information about buying a home.</dd></div><div><dt>My approach</dt><dd>I reorganized the profile around the questions a new client might ask and designed matching covers for each highlight.</dd></div><div><dt>The result</dt><dd>Five highlights now guide visitors from “Start here” to listings, client stories, events and reviews.</dd></div></dl><figure class="comparison">
+                    <img src="../../media/5-06.webp" alt="The original personal highlights alongside Jane’s updated real estate profile" width="551" height="390">
+                    <figcaption><span>Before</span><span>After</span></figcaption>
+                </figure></section>
+        <section class="project-gallery">
                 <h2>Brand identity</h2>
                 <div class="gallery-grid">
                                             <figure class="gallery-item">
@@ -98,14 +113,14 @@
                 <h2>Brand refreshes &amp; profile updates</h2>
                 <div class="gallery-grid">
                                             <figure class="gallery-item">
-            <video controls playsinline preload="none" poster="../../media/5-02.webp" aria-label="Dream and Grind brand video" class="">
+            <video loading="lazy" controls playsinline preload="none" poster="../../media/5-02.webp" aria-label="Dream and Grind brand video" class="">
             <source src="../../media/5-02.mp4" type="video/mp4">
             <a href="../../media/5-02.mp4">Open the video</a>
         </video>
         <figcaption>Dream and Grind brand video</figcaption>
 </figure>
                                             <figure class="gallery-item">
-            <video controls playsinline preload="none" poster="../../media/5-03.webp" aria-label="Kerassi Apparel product video" class="">
+            <video loading="lazy" controls playsinline preload="none" poster="../../media/5-03.webp" aria-label="Kerassi Apparel product video" class="">
             <source src="../../media/5-03.mp4" type="video/mp4">
             <a href="../../media/5-03.mp4">Open the video</a>
         </video>
@@ -123,12 +138,7 @@
         </a>
         <figcaption>Before and after of an Instagram profile refresh</figcaption>
 </figure>
-                                            <figure class="gallery-item">
-            <a class="gallery-image" href="../../media/5-06.webp" aria-label="Open image: Real estate Instagram profile before and after">
-            <img src="../../media/5-06.webp" alt="" loading="lazy" decoding="async">
-        </a>
-        <figcaption>Real estate Instagram profile before and after</figcaption>
-</figure>
+                                            
                                             <figure class="gallery-item">
             <a class="gallery-image" href="../../media/5-07.webp" aria-label="Open image: Mortgage advisor profile before and after">
             <img src="../../media/5-07.webp" alt="" loading="lazy" decoding="async">
@@ -167,16 +177,13 @@
 
     <footer class="contact" id="contact">
         <div class="frame contact-inner">
+            <h2>Have a project<br><em>in mind?</em></h2>
             <div class="contact-lead">
-                <h2>Let’s make your<br>brand <em>stand out.</em></h2>
-                <p>Tell me about your business and where you want to take it. I’ll help you find the right place to start.</p>
-                <a class="button button-paper" href="https://calendly.com/janewawang/30min">Book a free discovery call <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <p>Tell me what you’re working on. In a free 30-minute call, we’ll talk through your goals and decide where to start.</p>
+                <a class="button button-paper" href="https://calendly.com/janewawang/30min">Book a free call <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 18 18 6M7 6h11v11" />
     </svg>
 </a>
-            </div>
-            <div class="contact-art" aria-hidden="true">
-                <img src="../../media/jane-chair.webp" width="800" height="1067" loading="lazy" alt="">
             </div>
         </div>
         <div class="frame footer-bar">
@@ -196,12 +203,6 @@
     </footer>
 
     <audio id="portfolio-soundtrack" src="../../media/hell-n-back-instrumental.m4a" preload="none" loop></audio>
-    <button class="soundtrack-toggle" type="button" data-soundtrack aria-label="Background music" aria-controls="portfolio-soundtrack" aria-describedby="soundtrack-state" aria-pressed="false" hidden>
-        <svg class="soundtrack-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 17.5V6l10-2v11.5M9 17.5c0 1.4-1.2 2.5-2.75 2.5S3.5 18.9 3.5 17.5 4.7 15 6.25 15 9 16.1 9 17.5Zm10-2c0 1.4-1.2 2.5-2.75 2.5s-2.75-1.1-2.75-2.5 1.2-2.5 2.75-2.5S19 14.1 19 15.5Z" />
-        </svg>
-        <span>Soundtrack <strong data-soundtrack-state id="soundtrack-state">Off</strong></span>
-        <span class="soundtrack-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-    </button>
+    
 </body>
 </html>

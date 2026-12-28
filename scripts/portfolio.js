@@ -1,33 +1,3 @@
-const portraitSwitch = document.querySelector('[data-portrait-switch]');
-const heroPortrait = portraitSwitch.closest('.hero-portrait');
-const standingPortrait = heroPortrait.querySelector('.hero-standing');
-
-standingPortrait.decode().then(() => {
-    heroPortrait.dataset.portraitReady = '';
-    portraitSwitch.hidden = false;
-}).catch(() => {});
-
-portraitSwitch.addEventListener('click', () => {
-    const showStanding = heroPortrait.dataset.portrait !== 'standing';
-    if (showStanding) heroPortrait.dataset.portrait = 'standing';
-    else delete heroPortrait.dataset.portrait;
-    portraitSwitch.setAttribute('aria-pressed', String(showStanding));
-});
-
-const aboutGallery = document.querySelector('[data-about-gallery]');
-const aboutPhotos = [...aboutGallery.querySelectorAll('[data-about-photo]')];
-const aboutChoices = [...aboutGallery.querySelectorAll('[data-about-choice]')];
-
-function showAboutPhoto(selected) {
-    aboutPhotos.forEach((photo, index) => photo.setAttribute('aria-hidden', String(index !== selected)));
-    aboutChoices.forEach((choice, index) => choice.setAttribute('aria-pressed', String(index === selected)));
-}
-
-aboutChoices.forEach((choice, index) => choice.addEventListener('click', () => showAboutPhoto(index)));
-showAboutPhoto(0);
-aboutGallery.dataset.ready = '';
-aboutGallery.querySelector('.about-photo-controls').hidden = false;
-
 const clientStrip = document.querySelector('[data-client-strip]');
 const clientPause = clientStrip.querySelector('[data-client-pause]');
 
@@ -62,10 +32,53 @@ if (testimonials) {
     let current = 0;
     let touchStart;
 
+    const rotate = controls.querySelector('[data-rotate]');
+    const motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    let paused = !motionAllowed.matches;
+    let visible = true;
+    let timer;
+    let progressAnimation;
+    const progress = controls.querySelector('.slide-progress');
+    const interval = 7000;
+
+    function scheduleSlide() {
+        clearTimeout(timer);
+        progressAnimation?.cancel();
+        rotate.textContent = paused ? '\u25B6' : '\u275A\u275A';
+        rotate.setAttribute('aria-label', paused ? 'Play testimonials' : 'Pause testimonials');
+        track.setAttribute('aria-live', paused ? 'polite' : 'off');
+        if (!paused && visible && !document.hidden && !track.contains(document.activeElement)) {
+            if (motionAllowed.matches) {
+                progressAnimation = progress.animate([{scale: '0 1'}, {scale: '1 1'}], interval);
+            }
+            timer = setTimeout(() => showSlide(current + 1), interval);
+        }
+    }
+
+    rotate.addEventListener('click', () => {
+        paused = !paused;
+        scheduleSlide();
+    });
+    motionAllowed.addEventListener('change', () => {
+        paused = !motionAllowed.matches;
+        scheduleSlide();
+    });
+    document.addEventListener('visibilitychange', scheduleSlide);
+    track.addEventListener('focusin', scheduleSlide);
+    track.addEventListener('focusout', () => queueMicrotask(scheduleSlide));
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            scheduleSlide();
+        }).observe(track);
+    }
+
     function showSlide(index) {
+        scheduleSlide();
         current = (index + slides.length) % slides.length;
         slides.forEach((slide, position) => {
-            slide.hidden = position !== current;
+            slide.inert = position !== current;
+            slide.setAttribute('aria-hidden', String(position !== current));
         });
         count.textContent = `${current + 1} / ${slides.length}`;
     }
@@ -99,24 +112,36 @@ if (testimonials) {
     controls.hidden = false;
 }
 
-if ('IntersectionObserver' in window) {
+{
     const links = [...document.querySelectorAll('.site-nav a')];
     const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
-    const visible = new Set();
-    const observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-            if (entry.isIntersecting) visible.add(entry.target);
-            else visible.delete(entry.target);
-        }
-
-        const current = sections.find((section) => visible.has(section));
+    function updateNavigation() {
+        const marker = window.innerHeight * .35;
+        const current = sections.find((section) => {
+            const rect = section?.getBoundingClientRect();
+            return rect && rect.top <= marker && rect.bottom > marker;
+        });
         links.forEach((link, index) => {
             if (current && sections[index] === current) link.setAttribute('aria-current', 'location');
             else link.removeAttribute('aria-current');
         });
-    }, { rootMargin: '-30% 0px -55% 0px' });
+    }
+    observeNavigation();
 
-    sections.filter(Boolean).forEach((section) => observer.observe(section));
+    function observeNavigation() {
+        let pending = false;
+        function scheduleUpdate() {
+            if (pending) return;
+            pending = true;
+            requestAnimationFrame(() => {
+                pending = false;
+                updateNavigation();
+            });
+        }
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
+        window.addEventListener('resize', scheduleUpdate);
+        updateNavigation();
+    }
 }
 
 if (window.gsap && window.ScrollTrigger) {
@@ -125,10 +150,9 @@ if (window.gsap && window.ScrollTrigger) {
 
     motion.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.timeline({ defaults: { ease: 'expo.out' } })
-            .fromTo('.hero-lettering span', { clipPath: 'inset(40% 0 0)', opacity: .52 }, {
-                clipPath: 'inset(0% 0 0)', opacity: 1, duration: .82,
+            .fromTo('.hero-lettering b, .hero-photos', { y: 42, opacity: .45 }, {
+                y: 0, opacity: 1, duration: 1, stagger: (i) => i === 1 ? .09 : 0,
             }, 0)
-            .fromTo('.hero-photos', { y: 54, opacity: .72 }, { y: 0, opacity: 1, duration: .9 }, .12)
             .fromTo('.hero-content', { y: 21, opacity: .7 }, { y: 0, opacity: 1, duration: .68 }, .26)
             .fromTo('.hero-portrait figcaption', { y: 13, opacity: .55 }, { y: 0, opacity: 1, duration: .6 }, .35);
 
@@ -150,6 +174,18 @@ if (window.gsap && window.ScrollTrigger) {
                 clipPath: 'inset(0% 0 0)',
                 ease: 'none',
                 scrollTrigger: { trigger: art, start: 'top 96%', end: 'top 67%', scrub: true },
+            });
+        });
+
+        const entrances = [
+            '.section-heading', '.project-label', '.services-intro', '.service-list details',
+            '.about-portrait', '.about-copy', '.testimonials', '.contact h2', '.contact-lead',
+        ];
+        gsap.utils.toArray(entrances.join(', ')).forEach((element) => {
+            gsap.from(element, {
+                y: 26, opacity: 0.25, duration: 0.72, ease: 'power2.out',
+                immediateRender: false,
+                scrollTrigger: { trigger: element, start: 'top 92%', once: true },
             });
         });
 
@@ -175,7 +211,12 @@ if (window.gsap && window.ScrollTrigger) {
                 onEnter: () => tween.play(),
             });
 
-            return () => { counter.textContent = final; };
+            const replay = () => tween.restart();
+            metric.addEventListener('pointerenter', replay);
+            return () => {
+                metric.removeEventListener('pointerenter', replay);
+                counter.textContent = final;
+            };
         });
 
         return () => cleanup.forEach((reset) => reset());
