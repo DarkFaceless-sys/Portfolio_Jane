@@ -1,107 +1,136 @@
 const soundtrack = document.getElementById('portfolio-soundtrack');
 const soundtrackButton = document.querySelector('[data-soundtrack]');
 const soundtrackState = soundtrackButton.querySelector('[data-soundtrack-state]');
-const soundtrackPreference = 'jane-portfolio-soundtrack';
 const portfolioVideos = [...document.querySelectorAll('video')];
-let soundtrackEnabled = false;
-let soundtrackPlaying = false;
-let awaitingGesture = false;
+const preferenceKey = 'jane-portfolio-soundtrack';
+const positionKey = preferenceKey + '-time';
+const musicVolume = .16;
+let enabled = false;
+let needsGesture = false;
+let fadeFrame;
+let playRequest = 0;
+let resumeAt = 0;
 
-function readSoundtrackPreference() {
+function restoreMusic() {
     try {
-        return sessionStorage.getItem(soundtrackPreference) === 'on';
-    } catch {
-        return false;
-    }
+        enabled = sessionStorage.getItem(preferenceKey) === 'on';
+        resumeAt = Number(sessionStorage.getItem(positionKey)) || 0;
+    } catch { /* Playback still works without storage. */ }
+    if (soundtrack.readyState >= 1) seekToSavedTime();
 }
 
-function displaySoundtrackState(label) {
-    soundtrackButton.setAttribute('aria-pressed', String(soundtrackEnabled && !awaitingGesture));
-    soundtrackButton.toggleAttribute('data-playing', soundtrackPlaying && !soundtrack.paused);
+function seekToSavedTime() {
+    if (resumeAt > 0 && resumeAt < soundtrack.duration) soundtrack.currentTime = resumeAt;
+    resumeAt = 0;
+}
+
+function savePosition() {
+    if (!soundtrack.currentTime || soundtrack.seeking) return;
+    try {
+        sessionStorage.setItem(positionKey, String(soundtrack.currentTime));
+    } catch { /* Storage is optional. */ }
+}
+
+function displayMusic(label) {
+    soundtrackButton.setAttribute('aria-pressed', String(enabled && !needsGesture));
+    soundtrackButton.toggleAttribute('data-playing', label === 'On');
     soundtrackState.textContent = label;
 }
 
-function setSoundtrackEnabled(enabled) {
-    soundtrackEnabled = enabled;
-    awaitingGesture = false;
-    try {
-        sessionStorage.setItem(soundtrackPreference, enabled ? 'on' : 'off');
-    } catch {
-        // The control still works when browser storage is disabled.
+function fadeTo(target, duration, complete) {
+    cancelAnimationFrame(fadeFrame);
+    const initial = soundtrack.volume;
+    const start = performance.now();
+    function step(now) {
+        const t = Math.min(1, Math.max(0, (now - start) / duration));
+        soundtrack.volume = initial + (target - initial) * t * t * (3 - 2 * t);
+        if (t < 1) fadeFrame = requestAnimationFrame(step);
+        else complete?.();
     }
+    fadeFrame = requestAnimationFrame(step);
 }
 
-function syncSoundtrack() {
-    const videoPlaying = portfolioVideos.some((video) => !video.paused && !video.ended);
+function stopMusic() {
+    cancelAnimationFrame(fadeFrame);
+    soundtrack.pause();
+    soundtrack.volume = 0;
+    savePosition();
+}
 
-    if (!soundtrackEnabled || videoPlaying || document.hidden) {
-        soundtrack.pause();
-        soundtrackPlaying = false;
-        displaySoundtrackState(soundtrackEnabled ? 'Paused' : 'Off');
+function blocked() {
+    return document.hidden || portfolioVideos.some(video => !video.paused && !video.ended);
+}
+
+function syncMusic() {
+    const request = ++playRequest;
+    cancelAnimationFrame(fadeFrame);
+    if (!enabled || blocked()) {
+        displayMusic(enabled ? 'Paused' : 'Off');
+        if (document.hidden || soundtrack.paused || !soundtrack.volume) stopMusic();
+        else fadeTo(0, enabled ? 150 : 400, stopMusic);
         return;
     }
-
-    if (awaitingGesture) {
-        displaySoundtrackState('Tap to play');
+    if (needsGesture) {
+        displayMusic('Play');
         return;
     }
-
-    if (!soundtrack.paused) return;
-
-    displaySoundtrackState('Starting');
-    soundtrack.play().catch((error) => {
-        if (error.name === 'AbortError' || !soundtrackEnabled) return;
-
-        if (error.name === 'NotAllowedError') {
-            awaitingGesture = true;
-            displaySoundtrackState('Tap to play');
-            return;
-        }
-
-        setSoundtrackEnabled(false);
-        displaySoundtrackState('Unavailable');
+    displayMusic('Starting');
+    soundtrack.play().then(() => {
+        if (request !== playRequest) return;
+        displayMusic('On');
+        fadeTo(musicVolume, 850);
+    }).catch(error => {
+        if (request !== playRequest) return;
+        needsGesture = error.name === 'NotAllowedError';
+        if (!needsGesture) enabled = false;
+        displayMusic(needsGesture ? 'Play' : 'Unavailable');
     });
 }
 
-function startAfterGesture(event) {
-    if (!awaitingGesture || !event.isTrusted || event.target.closest?.('[data-soundtrack], video')) return;
-
-    awaitingGesture = false;
-    syncSoundtrack();
-}
-
-soundtrack.addEventListener('playing', () => {
-    soundtrackPlaying = true;
-    displaySoundtrackState('On');
-});
-soundtrack.addEventListener('waiting', () => {
-    if (soundtrack.paused) return;
-    soundtrackPlaying = false;
-    displaySoundtrackState('Starting');
-});
 soundtrackButton.addEventListener('click', () => {
-    setSoundtrackEnabled(awaitingGesture || !soundtrackEnabled);
-    syncSoundtrack();
-});
-document.addEventListener('click', startAfterGesture, true);
-document.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') startAfterGesture(event);
-}, true);
-
-portfolioVideos.forEach((video) => {
-    ['play', 'pause', 'ended', 'error'].forEach((event) => video.addEventListener(event, syncSoundtrack));
-});
-document.addEventListener('visibilitychange', syncSoundtrack);
-window.addEventListener('pagehide', () => soundtrack.pause());
-window.addEventListener('pageshow', (event) => {
-    if (event.persisted) {
-        soundtrackEnabled = readSoundtrackPreference();
-        awaitingGesture = false;
-        syncSoundtrack();
-    }
+    enabled = needsGesture || !enabled;
+    needsGesture = false;
+    try {
+        sessionStorage.setItem(preferenceKey, enabled ? 'on' : 'off');
+    } catch { /* Keep the choice for this page. */ }
+    syncMusic();
 });
 
-soundtrack.volume = .28;
+// A browser may require fresh user interaction after a full page navigation.
+function resumeAfterGesture(event) {
+    if (!enabled || !needsGesture || !event.isTrusted || blocked()) return;
+    if (event.target.closest?.('[data-soundtrack], video, a[href]')) return;
+    needsGesture = false;
+    syncMusic();
+}
+document.addEventListener('click', resumeAfterGesture);
+document.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') resumeAfterGesture(event);
+});
+
+soundtrack.addEventListener('loadedmetadata', seekToSavedTime);
+soundtrack.addEventListener('waiting', () => {
+    if (enabled && !blocked() && !soundtrack.paused) displayMusic('Starting');
+});
+soundtrack.addEventListener('playing', () => {
+    if (enabled && !blocked()) displayMusic('On');
+});
+portfolioVideos.forEach(video => {
+    ['play', 'pause', 'ended', 'error'].forEach(event => video.addEventListener(event, syncMusic));
+});
+document.addEventListener('visibilitychange', syncMusic);
+window.addEventListener('pagehide', () => {
+    ++playRequest;
+    stopMusic();
+});
+window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    restoreMusic();
+    needsGesture = false;
+    syncMusic();
+});
+
+soundtrack.volume = 0;
 soundtrackButton.hidden = false;
-soundtrackEnabled = readSoundtrackPreference();
-syncSoundtrack();
+restoreMusic();
+syncMusic();
